@@ -29,21 +29,24 @@ Adulte débutant ou faux débutant qui souhaite apprivoiser Excel à son rythme,
 ## Implemented (2026-02)
 - Welcome screen avec aperçu Excel mock
 - Visite guidée interactive (8 étapes, beacons cliquables, panneau latéral)
-- Carte de progression par niveau (4 niveaux, 9 leçons)
+- Carte de progression par niveau (4 niveaux, **14 leçons**)
 - Page leçon avec Handsontable + composant BeforeAfter + step indicator
-- 3 types de pratique : edit / format (gras) / reproduce
+- **5 types de pratique** : edit / format (gras) / reproduce / **sort** / **filter**
+- **AnimatedDemo** component : animation de transformation (tri, filtre, ajout de colonne) avec layout animations framer-motion
+- **SortFilterTable** : tri ascendant/descendant par colonne + chips de filtre par valeur
 - Glossaire bilingue avec recherche en temps réel
 - Sélecteur de langue FR/EN persistant
 - Reset progression
-- Animations framer-motion subtiles
+- **Niveau 3 enrichi** : construction, planning, tri, filtre, ajout de colonne
+- **Niveau 4 enrichi** : liste clients, planning hebdomadaire, suivi de stock
 
 ## Backlog
-- P1: Ajouter +leçons (Niveau 3 et 4 plus complets)
-- P1: Tri / filtre interactif dans la simulation
+- P1: Tableaux croisés dynamiques (pivot)
+- P1: Mini-quiz fin de niveau + badges partageables (LinkedIn)
 - P2: Export progression en JSON
 - P2: Thème sombre
 - P2: Raccourcis clavier dans la sim Excel (Ctrl+B…)
-- P2: Animations de transformation "avant/après" dans la démo
+- P2: Refactorer Lesson.jsx (extraire le practice-pane dans un sous-composant)
 
 ## Test credentials
 Aucun (app statique sans auth).
