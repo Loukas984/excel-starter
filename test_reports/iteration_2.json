@@ -1,0 +1,33 @@
+{
+  "summary": "Frontend-only Playwright testing of newly added Tableo lessons (3-3 sort, 3-4 filter, 3-5 addcol, 4-2 planner, 4-3 stock tracker) plus the new AnimatedDemo + SortFilterTable components. All targeted behaviours work: lessons map renders 5 cards in Level 3 and 3 cards in Level 4; AnimatedDemo present/animates on each demo step; sort + filter practice produce practice-feedback-ok; target_table previews show in left pane for 4-2/4-3; FR/EN language toggle updates AnimatedDemo caption.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "AnimatedDemo.jsx renders caption via `spec[lang]` (line 180) which is correct but it would be safer to use `spec[lang] || spec.fr || ''` to avoid undefined render if a lesson spec omits a language string.",
+    "Lesson.jsx is 423 lines and starting to mix several practice modes (format/sort/filter/edit). Consider extracting the practice-pane renderer into a small component to keep file under ~300 lines as more practice types are added.",
+    "SortFilterTable uniqueFilterValues uses Set ordering which is insertion-order: works for current data but if seeded data ever changes, chip order will change. Acceptable for now."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A", "frontend": "100%"},
+  "test_credentials": "N/A - no auth on app",
+  "seed_data_creation": "None - static React app",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Lang toggle uses data-testid='lang-fr-btn' and 'lang-en-btn' (NOT a single 'lang-toggle'). Lesson cards use data-testid='lesson-card-{id}' rendered by ProgressMap.jsx. AnimatedDemo caption is the <p> element inside [data-testid='animated-demo']. Practice verify outputs [data-testid='practice-feedback-ok' | 'practice-feedback-ko'].",
+  "test_results_detail": {
+    "lessons_map_cards": "3-1..3-5 and 4-1..4-3 all rendered (count=1 each)",
+    "lesson_3-3_sort": "animated-demo present, play works, sort-asc-2 + verify => feedback-ok",
+    "lesson_3-4_filter": "animated-demo present, filter chips Courses/Transport/Café/Loisirs all present and initially active, deactivating 3 of them then verify => feedback-ok",
+    "lesson_3-5_addcol": "animated-demo present, play renders 4 headers (Total column added) and 'Total' text visible after animation",
+    "lesson_4-2": "Target preview rendered in left pane (Target label visible), practice-excel-sim rendered in right pane",
+    "lesson_4-3": "Target preview rendered in left pane, practice-excel-sim rendered in right pane",
+    "language_toggle": "FR caption 'Tri croissant par « Qté ».' -> EN caption 'Ascending sort by “Qty”.' (changes correctly)",
+    "console_errors": 0
+  }
+}

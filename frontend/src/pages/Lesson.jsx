@@ -7,6 +7,8 @@ import { t } from "../i18n";
 import { getLessonById, nextLessonAfter } from "../data/content";
 import ExcelSim from "../components/ExcelSim";
 import BeforeAfter from "../components/BeforeAfter";
+import AnimatedDemo from "../components/AnimatedDemo";
+import SortFilterTable from "../components/SortFilterTable";
 
 const STEPS = ["intro", "demo", "explain", "observe", "practice", "summary"];
 
@@ -21,6 +23,19 @@ export default function Lesson() {
     lesson ? lesson.practice.initialData.map((r) => [...r]) : []
   );
   const [boldRow0, setBoldRow0] = useState(false);
+  const [sortState, setSortState] = useState(null);
+  const [filterValues, setFilterValues] = useState(() => {
+    if (!lesson) return [];
+    if (lesson.practice.type === "filter") {
+      const set = new Set(
+        (lesson.practice.initialData || []).map(
+          (r) => r[lesson.practice.filterCol]
+        )
+      );
+      return Array.from(set);
+    }
+    return [];
+  });
   const [feedback, setFeedback] = useState(null); // 'ok' | 'ko' | null
 
   useEffect(() => {
@@ -28,6 +43,17 @@ export default function Lesson() {
     setStepIdx(0);
     setData(lesson.practice.initialData.map((r) => [...r]));
     setBoldRow0(false);
+    setSortState(null);
+    if (lesson.practice.type === "filter") {
+      const set = new Set(
+        (lesson.practice.initialData || []).map(
+          (r) => r[lesson.practice.filterCol]
+        )
+      );
+      setFilterValues(Array.from(set));
+    } else {
+      setFilterValues([]);
+    }
     setFeedback(null);
     window.scrollTo(0, 0);
   }, [id]);
@@ -56,6 +82,17 @@ export default function Lesson() {
     let ok = false;
     if (lesson.practice.type === "format") {
       ok = lesson.practice.formatTarget === "row0-bold" && boldRow0;
+    } else if (lesson.practice.type === "sort") {
+      ok =
+        sortState &&
+        sortState.col === lesson.practice.sortCol &&
+        sortState.dir === lesson.practice.sortDir;
+    } else if (lesson.practice.type === "filter") {
+      const target = [...lesson.practice.target].sort();
+      const current = [...filterValues].map(String).sort();
+      ok =
+        target.length === current.length &&
+        target.every((v, i) => String(v) === current[i]);
     } else {
       ok = lesson.practice.validate ? lesson.practice.validate(data) : true;
     }
@@ -209,6 +246,15 @@ export default function Lesson() {
                       onClick={() => {
                         setData(lesson.practice.initialData.map((r) => [...r]));
                         setBoldRow0(false);
+                        setSortState(null);
+                        if (lesson.practice.type === "filter") {
+                          const set = new Set(
+                            (lesson.practice.initialData || []).map(
+                              (r) => r[lesson.practice.filterCol]
+                            )
+                          );
+                          setFilterValues(Array.from(set));
+                        }
                         setFeedback(null);
                       }}
                       data-testid="practice-reset-btn"
@@ -301,6 +347,41 @@ export default function Lesson() {
         <div className="p-8">
           {stepKey === "demo" && lesson.demo.type === "before-after" ? (
             <BeforeAfter before={lesson.demo.before} after={lesson.demo.after} />
+          ) : stepKey === "demo" && lesson.demo.type === "animated" ? (
+            <div>
+              <div className="label-eyebrow text-[#3D5945] mb-3">
+                {t(lang, "lesson_step_demo")}
+              </div>
+              <AnimatedDemo spec={lesson.demo} />
+            </div>
+          ) : isPractice && lesson.practice.type === "sort" ? (
+            <div>
+              <div className="label-eyebrow text-[#3D5945] mb-3">
+                {t(lang, "lesson_step_practice")}
+              </div>
+              <SortFilterTable
+                mode="sort"
+                headers={lesson.practice.headers}
+                rows={lesson.practice.initialData}
+                sortState={sortState}
+                setSortState={setSortState}
+                sortCol={lesson.practice.sortCol}
+              />
+            </div>
+          ) : isPractice && lesson.practice.type === "filter" ? (
+            <div>
+              <div className="label-eyebrow text-[#3D5945] mb-3">
+                {t(lang, "lesson_step_practice")}
+              </div>
+              <SortFilterTable
+                mode="filter"
+                headers={lesson.practice.headers}
+                rows={lesson.practice.initialData}
+                filterValues={filterValues}
+                setFilterValues={setFilterValues}
+                filterCol={lesson.practice.filterCol}
+              />
+            </div>
           ) : isPractice ? (
             <div>
               <div className="label-eyebrow text-[#3D5945] mb-3">
@@ -326,7 +407,7 @@ export default function Lesson() {
                 }
                 onChange={() => {}}
                 readOnly
-                boldRow0={lesson.practice.formatTarget === "row0-bold" ? false : false}
+                boldRow0={false}
                 height={Math.max(260, (lesson.practice.initialData.length + 1) * 36)}
                 testId="observe-excel-sim"
               />

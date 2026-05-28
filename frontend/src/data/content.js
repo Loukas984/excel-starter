@@ -506,6 +506,175 @@ export const lessons = [
     },
   },
 
+  {
+    id: LID(3, 3),
+    level: 3,
+    title: { fr: "Trier un tableau", en: "Sort a table" },
+    duration: 4,
+    intro: {
+      fr: "Réorganiser les lignes selon une colonne, sans rien casser.",
+      en: "Reorder rows by a column, without breaking anything.",
+    },
+    demo: {
+      type: "animated",
+      mode: "sort",
+      sortCol: 2,
+      sortDir: "asc",
+      headers: ["Produit", "Prix", "Qté"],
+      before: [
+        ["Pomme", 1.2, 3],
+        ["Poire", 1.5, 2],
+        ["Banane", 0.9, 5],
+        ["Mangue", 2.4, 1],
+      ],
+      fr: "Tri croissant par « Qté ».",
+      en: "Ascending sort by “Qty”.",
+    },
+    explain: {
+      fr: "Le tri ne change pas les valeurs : il déplace simplement les lignes entières dans un ordre choisi.",
+      en: "Sorting doesn't change values: it simply moves whole rows in a chosen order.",
+    },
+    observe: {
+      fr: "Repérez comment la ligne entière suit la valeur : Pomme reste avec son prix et sa quantité.",
+      en: "Notice how the whole row follows the value: Apple stays with its price and quantity.",
+    },
+    practice: {
+      type: "sort",
+      sortCol: 2,
+      sortDir: "asc",
+      instructions: {
+        fr: "Triez le tableau par « Montant » dans l’ordre croissant (A→Z).",
+        en: "Sort the table by “Amount” in ascending order (A→Z).",
+      },
+      headers: ["Date", "Catégorie", "Montant"],
+      initialData: [
+        ["02/02", "Courses", 24.5],
+        ["03/02", "Transport", 4.2],
+        ["04/02", "Café", 3.1],
+        ["05/02", "Loisirs", 18.0],
+      ],
+    },
+    summary: {
+      fr: ["Le tri déplace des lignes entières.", "Choisissez la colonne et le sens.", "Aucune valeur n’est altérée."],
+      en: ["Sorting moves whole rows.", "Pick column and direction.", "No value is altered."],
+    },
+  },
+  {
+    id: LID(3, 4),
+    level: 3,
+    title: { fr: "Filtrer un tableau", en: "Filter a table" },
+    duration: 4,
+    intro: {
+      fr: "Afficher uniquement les lignes qui vous intéressent.",
+      en: "Show only the rows you care about.",
+    },
+    demo: {
+      type: "animated",
+      mode: "filter",
+      filterCol: 1,
+      keepValue: "Courses",
+      headers: ["Date", "Catégorie", "Montant"],
+      before: [
+        ["02/02", "Courses", 24.5],
+        ["03/02", "Transport", 4.2],
+        ["04/02", "Café", 3.1],
+        ["05/02", "Courses", 18.0],
+        ["06/02", "Loisirs", 12.0],
+      ],
+      fr: "Filtre sur « Catégorie = Courses ».",
+      en: "Filter on “Category = Groceries”.",
+    },
+    explain: {
+      fr: "Le filtre cache temporairement les lignes qui ne correspondent pas. Vos données restent intactes.",
+      en: "Filtering temporarily hides non-matching rows. Your data stays intact.",
+    },
+    observe: {
+      fr: "Cliquez sur les catégories pour les afficher ou les masquer.",
+      en: "Click on categories to show or hide them.",
+    },
+    practice: {
+      type: "filter",
+      filterCol: 1,
+      target: ["Courses"],
+      instructions: {
+        fr: "Affichez uniquement les lignes de catégorie « Courses ».",
+        en: "Show only rows in the “Courses” category.",
+      },
+      headers: ["Date", "Catégorie", "Montant"],
+      initialData: [
+        ["02/02", "Courses", 24.5],
+        ["03/02", "Transport", 4.2],
+        ["04/02", "Café", 3.1],
+        ["05/02", "Courses", 18.0],
+        ["06/02", "Loisirs", 12.0],
+      ],
+    },
+    summary: {
+      fr: ["Le filtre masque des lignes.", "Les données ne sont pas supprimées.", "Idéal pour analyser une catégorie."],
+      en: ["Filtering hides rows.", "Data is not deleted.", "Great to analyze one category."],
+    },
+  },
+  {
+    id: LID(3, 5),
+    level: 3,
+    title: { fr: "Ajouter une colonne", en: "Add a column" },
+    duration: 4,
+    intro: {
+      fr: "Étendre votre tableau avec une nouvelle information.",
+      en: "Extend your table with new information.",
+    },
+    demo: {
+      type: "animated",
+      mode: "addcol",
+      headers: ["Produit", "Prix", "Qté"],
+      addHeader: "Total",
+      before: [
+        ["Pomme", 1.2, 3],
+        ["Poire", 1.5, 2],
+        ["Banane", 0.9, 5],
+      ],
+      after: [
+        ["Pomme", 1.2, 3, 3.6],
+        ["Poire", 1.5, 2, 3.0],
+        ["Banane", 0.9, 5, 4.5],
+      ],
+      fr: "On ajoute la colonne « Total » à droite.",
+      en: "We add a “Total” column on the right.",
+    },
+    explain: {
+      fr: "Cliquez sur la cellule de la nouvelle colonne, écrivez l’en-tête puis les valeurs.",
+      en: "Click on the new column's cell, write the header, then the values.",
+    },
+    observe: {
+      fr: "Notez que les autres colonnes restent en place : on étend, on n’écrase pas.",
+      en: "Notice that other columns stay put: we extend, we don't overwrite.",
+    },
+    practice: {
+      type: "edit",
+      instructions: {
+        fr: "Ajoutez « Total » en D1 et la valeur 11.10 en D5.",
+        en: "Add “Total” in D1 and the value 11.10 in D5.",
+      },
+      initialData: [
+        ["Produit", "Prix", "Qté", ""],
+        ["Pomme", 1.2, 3, ""],
+        ["Poire", 1.5, 2, ""],
+        ["Banane", 0.9, 5, ""],
+        ["", "", "", ""],
+      ],
+      validate: (data) => {
+        const h = String((data[0] || [])[3] || "").toLowerCase();
+        const t = Number((data[4] || [])[3]);
+        return (h.startsWith("tot")) && Math.abs(t - 11.1) < 0.05;
+      },
+      target: { row: 0, col: 3 },
+    },
+    summary: {
+      fr: ["Une nouvelle colonne = nouvel en-tête + valeurs.", "Rien d’autre ne change.", "Pensez d’abord à l’en-tête."],
+      en: ["A new column = new header + values.", "Nothing else changes.", "Think of the header first."],
+    },
+  },
+
   // ---------- LEVEL 4 ----------
   {
     id: LID(4, 1),
@@ -563,6 +732,129 @@ export const lessons = [
     summary: {
       fr: ["Observer avant de taper.", "Respecter la structure.", "La précision compte."],
       en: ["Observe before typing.", "Respect the structure.", "Precision matters."],
+    },
+  },
+  {
+    id: LID(4, 2),
+    level: 4,
+    title: { fr: "Reproduire un planning", en: "Reproduce a planner" },
+    duration: 6,
+    intro: { fr: "Un planning hebdomadaire complet.", en: "A complete weekly planner." },
+    demo: {
+      type: "target",
+      fr: "Voici le planning à reproduire.",
+      en: "Here is the planner to reproduce.",
+    },
+    explain: {
+      fr: "Heures en colonne A, jours en ligne 1. Remplissez les croisements.",
+      en: "Hours in column A, days in row 1. Fill the crossings.",
+    },
+    observe: {
+      fr: "Repérez les cellules vides : elles font partie du résultat aussi.",
+      en: "Spot the empty cells: they are part of the result too.",
+    },
+    practice: {
+      type: "reproduce",
+      instructions: {
+        fr: "Reproduisez le planning cible exactement.",
+        en: "Reproduce the target planner exactly.",
+      },
+      initialData: [
+        ["", "", "", "", ""],
+        ["", "", "", "", ""],
+        ["", "", "", "", ""],
+        ["", "", "", "", ""],
+      ],
+      target_table: [
+        ["Heure", "Lun", "Mar", "Mer", "Jeu"],
+        ["09:00", "Réunion", "Focus", "Sport", "Atelier"],
+        ["11:00", "Appel", "Focus", "", "Pause"],
+        ["14:00", "Focus", "Bilan", "Focus", "Focus"],
+      ],
+      validate: (data) => {
+        const target = [
+          ["heure", "lun", "mar", "mer", "jeu"],
+          ["09:00", "réunion", "focus", "sport", "atelier"],
+          ["11:00", "appel", "focus", "", "pause"],
+          ["14:00", "focus", "bilan", "focus", "focus"],
+        ];
+        for (let r = 0; r < target.length; r++) {
+          for (let c = 0; c < target[r].length; c++) {
+            const cell = String((data[r] || [])[c] || "").toLowerCase().trim();
+            const want = target[r][c];
+            if (want === "") {
+              if (cell !== "") return false;
+            } else if (!cell.startsWith(want.slice(0, 3))) return false;
+          }
+        }
+        return true;
+      },
+    },
+    summary: {
+      fr: ["Le tableau croisé reste roi.", "Les vides sont aussi des informations.", "Précision = sérénité."],
+      en: ["Cross tables still win.", "Blanks carry meaning too.", "Precision = calm."],
+    },
+  },
+  {
+    id: LID(4, 3),
+    level: 4,
+    title: { fr: "Reproduire un suivi de stock", en: "Reproduce a stock tracker" },
+    duration: 7,
+    intro: { fr: "Un tableau plus dense, avec une colonne calculée.", en: "A denser table, with a computed column." },
+    demo: {
+      type: "target",
+      fr: "Reproduisez le tableau, y compris la colonne Total.",
+      en: "Reproduce the table, including the Total column.",
+    },
+    explain: {
+      fr: "Total = Prix × Stock. Vous pouvez recopier les valeurs directement.",
+      en: "Total = Price × Stock. You can copy the values directly.",
+    },
+    observe: {
+      fr: "Une colonne « calculée » est juste une colonne dont la valeur dépend des autres.",
+      en: "A “computed” column is just a column whose value depends on others.",
+    },
+    practice: {
+      type: "reproduce",
+      instructions: {
+        fr: "Reproduisez le suivi de stock cible (en-têtes + 4 lignes).",
+        en: "Reproduce the target stock tracker (headers + 4 rows).",
+      },
+      initialData: [
+        ["", "", "", ""],
+        ["", "", "", ""],
+        ["", "", "", ""],
+        ["", "", "", ""],
+        ["", "", "", ""],
+      ],
+      target_table: [
+        ["Article", "Prix", "Stock", "Total"],
+        ["Cahier", 2.5, 12, 30],
+        ["Stylo", 1.2, 30, 36],
+        ["Gomme", 0.5, 25, 12.5],
+        ["Règle", 1.8, 10, 18],
+      ],
+      validate: (data) => {
+        const target = [
+          ["article", "prix", "stock", "total"],
+          ["cahier", "2.5", "12", "30"],
+          ["stylo", "1.2", "30", "36"],
+          ["gomme", "0.5", "25", "12.5"],
+          ["règle", "1.8", "10", "18"],
+        ];
+        for (let r = 0; r < target.length; r++) {
+          for (let c = 0; c < target[r].length; c++) {
+            const cell = String((data[r] || [])[c] || "").toLowerCase().trim();
+            const want = target[r][c];
+            if (!cell.startsWith(want.slice(0, 3))) return false;
+          }
+        }
+        return true;
+      },
+    },
+    summary: {
+      fr: ["Un tableau plus riche reste lisible.", "Total = Prix × Stock.", "Reproduire affine l’œil."],
+      en: ["A richer table can stay readable.", "Total = Price × Stock.", "Reproducing sharpens the eye."],
     },
   },
 ];
