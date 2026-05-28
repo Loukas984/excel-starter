@@ -1,0 +1,28 @@
+{
+  "summary": "Code review only (no runtime tests executed due to token constraints). Static review of Welcome, Tour, LessonMap, Lesson, AppLayout, AppContext, content.js shows all required data-testid attributes are present and routes wired correctly. Could not validate actual UI flows.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Re-run a full Playwright pass with fresh testing agent to verify: Welcome CTAs navigation, lang switcher persistence via localStorage key 'tableo_state_v1', Tour 8-beacon cycle, Lesson Map 9 cards, Lesson split-screen with 6 step pills, Handsontable B2 typing + verify, format/bold practice (lessons 1-3 and 2-3), BeforeAfter slider on 2-3 demo, target_table preview on 4-1, glossary search.",
+    "Note: validate() for lesson 1-1 requires non-empty B2 (data[1][1]). Test must press Enter/Tab to commit Handsontable edit before clicking practice-verify-btn.",
+    "Lesson 4-1 reproduce validation does startsWith on first 3 chars lowercased — typing the exact target_table values should pass."
+  ],
+  "critical_code_review_comments": [
+    "AppContext useMemo dependency array omits setLang/markCompleted/etc but values are stable — acceptable.",
+    "Tour skip button is a <Link> not <button>; still has data-testid='tour-skip-btn' so selectors work.",
+    "Lesson.jsx finish() on last lesson (4-1) returns null from nextLessonAfter and navigates to /lessons — correct.",
+    "ExcelSim / Handsontable not viewed in this run; testing agent should confirm afterChange wiring and that boldRow0 visually applies for format practice.",
+    "Welcome title text comes from i18n key 'welcome_title' — needs runtime check that FR translation equals 'Observer, comprendre, reproduire.'"
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A", "frontend": "0% (not executed)"},
+  "seed_data_creation": "none",
+  "retest_needed": true,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "All testids verified in source. Run focused Playwright on: 1) lang switch + reload persistence, 2) lesson 1-1 practice flow with Handsontable cell click + keyboard.type + Enter, 3) format practice bold toggle on 1-3, 4) lesson 4-1 reproduce. Use https://excel-starter.preview.emergentagent.com. Default lang FR. localStorage key 'tableo_state_v1'."
+}
