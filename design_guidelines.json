@@ -1,0 +1,90 @@
+{
+  "theme": "LIGHT",
+  "archetype": "1 (Organic & Earthy)",
+  "context": "Interactive Learning App / Desktop Dashboard",
+  "mood": "Calm, benevolent, stress-free, approachable",
+  "typography": {
+    "heading_font": "Manrope",
+    "body_font": "Figtree",
+    "mono_font": "JetBrains Mono",
+    "h1": "text-4xl sm:text-5xl tracking-tight font-extrabold text-[#1B211E]",
+    "h2": "text-2xl sm:text-3xl tracking-tight font-bold text-[#1B211E]",
+    "h3": "text-xl sm:text-2xl font-semibold text-[#1B211E]",
+    "body": "text-base text-[#47514B] leading-relaxed",
+    "label": "text-sm uppercase tracking-[0.2em] font-semibold text-[#6C7A71]"
+  },
+  "colors": {
+    "background": "#FDFBF7",
+    "surface": "#FFFFFF",
+    "border": "#E5E1D8",
+    "text_primary": "#1B211E",
+    "text_secondary": "#47514B",
+    "primary": "#4A6B53",
+    "primary_hover": "#3D5945",
+    "primary_light": "#E8F0EA",
+    "accent_terracotta": "#D97A62",
+    "accent_blue": "#7EA0B7",
+    "success": "#4A6B53",
+    "focus_ring": "#A5C2AE"
+  },
+  "spacing_and_layout": {
+    "general": "Generous spacing philosophy (p-6, p-8, p-12). Avoid dense packing outside of the Excel simulation.",
+    "border_radius": "rounded-2xl for main containers, rounded-xl for inner cards, rounded-lg for buttons. Avoid sharp edges to maintain a 'doux' (soft) feel.",
+    "grid_strategy": "Two-pane layout for learning: Left pane (35% width, p-8, instructions & flow), Right pane (65% width, excel simulation). Screen is full height (h-screen) desktop app.",
+    "alignment": "Left-align dense text and instructions for reading flow. Center-align welcome screen elements."
+  },
+  "surfaces": {
+    "main_background": "Solid Warm Sand (#FDFBF7). Optionally use the generated calm_learning_bg image as an absolute background with opacity 10% for texture.",
+    "lesson_card": "Solid white (#FFFFFF) with a 1px soft border (#E5E1D8) and a very diffuse ambient shadow (shadow-sm).",
+    "excel_simulation_container": "Solid white, border-collapse style with crisp 1px borders to mimic Excel, but slightly softer grey lines.",
+    "guided_tour_popover": "Glassmorphism: backdrop-blur-xl bg-white/80 with 1px border-white/40 and shadow-[0_8px_32px_rgba(0,0,0,0.08)]."
+  },
+  "components": {
+    "buttons": "Soft rounded (rounded-xl). Primary: bg-[#4A6B53] text-white hover:bg-[#3D5945]. Secondary: bg-transparent border border-[#E5E1D8] text-[#47514B] hover:bg-[#F3F0E9].",
+    "progress_map": "Vertical or horizontal curving path (SVG) connecting lesson nodes. Nodes are pulsing circles when active, solid green when completed, grey when locked.",
+    "guided_beacons": "Absolute positioned dots over the Excel simulation. Use Framer Motion for a gentle infinite pulse effect (scale 1 to 1.5, opacity 1 to 0).",
+    "excel_table": "Use Handsontable or similar. Override default blue focus with our moss green (#4A6B53). Custom cell renderers for 'surbrillance' (highlight) using pale green (#E8F0EA) or pale terracotta (#F8EAE6).",
+    "tabs_and_navigation": "Pill-shaped segmented controls for switching levels. Un-intimidating and tactile."
+  },
+  "motion": {
+    "page_transition": "Gentle fade and slide-up (opacity: 0 -> 1, y: 10 -> 0) using Framer Motion.",
+    "hover_states": "Buttons lift slightly (-translate-y-[1px]) with a soft shadow.",
+    "before_after_slider": "Smooth horizontal drag to reveal 'brut' vs 'mis en forme' data.",
+    "tour_modals": "Fade in with a slight scale-up (0.95 -> 1) for a gentle entrance."
+  },
+  "icons": {
+    "library": "lucide-react",
+    "usage": "Use stroke-width 1.5 or 2. No emojis. Use icons for navigation, feedback, and highlighting Excel UI elements."
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://static.prod-images.emergentagent.com/jobs/2b0d821f-056b-4558-b51e-35f08c29d16b/images/3b3d0f428537da3c115559ee50746b0a965fd0fc5495adcc3999c7407b4d12d7.png",
+        "description": "Abstract soft warm sand and sage green gradient with subtle paper texture. Use as a very subtle background layer (opacity 10-20%) on the welcome screen or progress map to add a calm, tactile feel.",
+        "category": "background"
+      },
+      {
+        "url": "https://images.pexels.com/photos/8408550/pexels-photo-8408550.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Clean minimalist office desk featuring a bonsai plant for natural decoration and serenity. Can be used in the onboarding welcome modal or success screens as an inspirational, calm workspace visual.",
+        "category": "illustration"
+      }
+    ]
+  },
+  "accessibility_and_testing": {
+    "contrast": "Ensure text meets APCA/WCAG standards. Moss green text (#1B211E) on sand background (#FDFBF7) provides excellent contrast.",
+    "testing": "All interactive elements, lesson nodes, and excel UI mocks MUST include a `data-testid` attribute (e.g., `data-testid=\"start-lesson-1-button\"`).",
+    "motion_preference": "Respect prefers-reduced-motion for all framer-motion animations."
+  },
+  "instructions_to_main_agent": [
+    "Install `lucide-react`, `framer-motion`, `clsx`, `tailwind-merge`.",
+    "Install a spreadsheet library like `handsontable` or `@handsontable/react` (or `luckysheet`).",
+    "Create a desktop-only layout (min-width 1024px). Do not spend time on mobile responsiveness.",
+    "Implement the Welcome Screen with the 'calm_learning_bg' as a subtle background. Offer 3 choices: Découvrir l'interface, Commencer les leçons, Passer.",
+    "Build the Lesson View as a split-screen: Left pane for the lesson steps (Intro -> Demo -> Explication -> Observation -> Pratique -> Résumé). Right pane holds the Excel Simulation.",
+    "The Excel simulation must have an 'overlay' layer where guided tour beacons (pulsing dots) and tooltips can be absolutely positioned to point out the Ribbon, Formula Bar, and specific cells.",
+    "Implement a Language Switcher (FR/EN) at the top right of the app layout.",
+    "Ensure the UI feels 'doux' (soft). Use the specified border-radii, generous padding, and avoid harsh blacks. Use the Moss Green (#4A6B53) as the primary brand color to subtly echo Excel's branding while remaining earthy and calm.",
+    "For the visual comparisons (Avant/Après), you can implement a React-based image slider or table toggler showing raw data vs formatted data.",
+    "Include `data-testid` on all buttons and actionable elements for automated testing."
+  ]
+}
